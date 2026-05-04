@@ -1,31 +1,15 @@
-# Getting Started
 
   ## Requirements                                                                                                                                     
    
   - **Java 17+**                                                                                                                                      
-  - **Gradle** (wrapper included: `./gradlew`)
-  - **Docker** (optional, for full setup)                                                                                                             
+  - **Docker**                                                                                                              
    
   ## Run locally                                                                                                                                      
                   
-  ### Option 1 — Gradle                                                                                                                               
-  ```bash
-  git clone https://github.com/EarthPortal/api-gateway.git                                                                                            
-  cd api-gateway  
-  ./gradlew bootRun
-                                                                                                                                                      
-  The service will be available at:
-  http://localhost:8080/api-gateway                                                                                                                   
-                                   
-  Option 2 — Docker
-                                                                                                                                                      
-  docker compose --profile all up --build
-                                                                                                                                                      
-  First request   
+  To set up the API-Gateway, follow these steps:
 
-  Try a federated search:                                                                                                                             
-  http://localhost:8080/api-gateway/search?query=water&database=earthportal&targetDbSchema=ontoportal
-                                                                                                                                                      
-  API Keys                                                                                                                                            
-   
-  Each backend may require an API key. They are configured in src/main/resources/databases.json (see Configuration). 
+1. Clone the repository to your local machine: git clone https://github.com/ts4nfdi/api-gateway.git
+2. In your command line navigate to the project directory: `cd api-gateway`
+3. Run docker-compose to start the API Gateway and its dependencies: `docker compose --profile all up --build` The service will be accessible at http://localhost:8080/api-gateway by default.
+4. if you want to stop it `docker compose stop api-gateway-backend`
+                                                                                                                                                     
