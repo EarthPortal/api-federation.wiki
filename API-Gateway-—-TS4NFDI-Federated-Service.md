@@ -1,4 +1,3 @@
-# API Gateway — TS4NFDI Federated Service
                                                                                                                                                       
   The **API Gateway** is a federation service that exposes a **single search endpoint** across multiple semantic portals — both **OntoPortal-based**  
   (EarthPortal, EcoPortal, AgroPortal, BioDivPortal) and **non-OntoPortal** sources (NVS, OLS, Skosmos, JSKOS, MOD, GND).                             
