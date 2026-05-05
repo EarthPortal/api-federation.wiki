@@ -20,7 +20,16 @@ The `/search` endpoint performs a federated search across one or more sources.
   flatten (merge results) → enrich categories → deduplicate → filter by categories → re-rank → transform                                                                                                                
                   
   ---
+## What this fork adds
 
+Specific changes on top of the upstream service:
+- Mapping fixes for the OntoPortal response format
+- Multi-language support via ?lang=
+- Result deduplication across OntoPortal sources
+- Add new feature : Category filter via ?categories=
+- Improved Lucene-based result ranking
+- AstroPortal added as a federated portal
+---
   ## Modifications applied on this fork                                                                                                                                                                 
    
   ### 1. OntoPortal response format fix                                                                                                                                                                 
