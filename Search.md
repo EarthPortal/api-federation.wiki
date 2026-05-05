@@ -1,4 +1,4 @@
-The `/search` endpoint performs a federated search across one or more backends.                                                                                                                       
+The `/search` endpoint performs a federated search across one or more sources.                                                                                                                       
   This page documents the **fork-specific changes** applied on top of the upstream behavior.
                                                                                                                                                                                                         
   ## Request      
