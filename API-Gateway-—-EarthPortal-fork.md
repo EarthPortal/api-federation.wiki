@@ -14,18 +14,11 @@ http://earthportal.eu:8084/api-gateway/search?query=temperature&database=earthpo
  [EarthPortal/api-gateway](https://github.com/EarthPortal/api-gateway) (fork of [ts4nfdi/api-gateway](https://github.com/ts4nfdi/api-gateway))                                         
 
 
-  ## What this fork adds                                                                                                                                                                                
+## Features                                                                                                                                                                                
                   
-  Specific changes on top of the upstream service:                                                                                                                                                      
-   
-  - Mapping fixes for the OntoPortal response format
-  - Multi-language support via `?lang=`                                                                                                                                                                 
-  - Result deduplication across OntoPortal sources
-  - Add new feature : Category filter via `?categories=`                                                                                                                                                                  
-  - Improved Lucene-based result ranking
-  - AstroPortal added as a federated portal                                                                                                                                                             
-                                                                                                                                                     
-                                                                                                                                                                                                        
+   1. **Federated search across multiple sources :** Query multiple portals in a single request and receive a unified response. Sources include OntoPortal and non-OntoPortal services
+   2. **Configurable backends :** New portals or backend types can be added through configuration files only (no code changes required)                                                                                       
+                                                                                                                                                                                                     
   ## Documentation                                                                                                                                                                                      
                   
   - [Endpoints](Endpoints) — endpoints overview and global parameters                                                                                                                                   
