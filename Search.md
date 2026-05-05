@@ -17,7 +17,7 @@ The `/search` endpoint performs a federated search across one or more backends.
                   
   After parallel calls to the backends, the search pipeline runs:                                                                                                                                       
    
-  flatten → enrich categories → deduplicate → filter by categories → re-rank → transform                                                                                                                
+  flatten (merge results) → enrich categories → deduplicate → filter by categories → re-rank → transform                                                                                                                
                   
   ---
 
@@ -26,10 +26,13 @@ The `/search` endpoint performs a federated search across one or more backends.
   ### 1. OntoPortal response format fix                                                                                                                                                                 
   🔗 [PR #2](https://github.com/EarthPortal/api-gateway/pull/2)
                                                                                                                                                                                                         
-  The response from OntoPortal sources was not correctly mapped — some fields were missing or incorrectly transformed. The mapping has been corrected to ensure the federated response aligns with the  
-  native OntoPortal `/search` format (`@id`, `@type`, `links`, `@context`).
+  1. The response from OntoPortal sources was not correctly mapped 
+- some fields were missing 
+- incorrectly transformed.
+
+So the mapping has been corrected to ensure the federated response aligns with the native OntoPortal `/search` format (`@id`, `@type`, `links`, `@context`).
                                                                                                                                                                                                         
-  The default page size has also been increased from 50 to **150** results per portal.                                                                                                                  
+  2. The default page size has also been increased from 50 to **150** results per portal.                                                                                                                  
    
   ---                                                                                                                                                                                                   
                   
@@ -49,9 +52,13 @@ The `/search` endpoint performs a federated search across one or more backends.
 
   Concepts found in multiple OntoPortal sources are merged into a single result, with a `found_in` array exposing each source.
 
-  - **Dedup key**: `iri + "|" + ontology_acronym (uppercase)`
-  - **Multi-portal concepts** : `categories` kept per portal inside `found_in`
-  - **Single-portal concepts** : `categories` exposed at the top level
+  - **Dedup key**: `iri + "|" + ontology_acronym (uppercase)`                                                                                                                                           
+    → Two concepts are considered the same if they share the same IRI **and** belong to the same ontology.
+                                                                                                                                                                                                        
+  - **Grouping field**: `found_in`                                                                                                                                                                      
+    → The array that lists all the portals where the concept was found.                                                                                                                                 
+    - **Multi-portal concepts** → `found_in` contains one entry per portal, each with its own `categories`.                                                                                             
+    - **Single-portal concepts** → `found_in` is omitted; `categories` is exposed at the top level.
   - **Scope** : OntoPortal sources only                                                                                                                                                                 
    
   ---                                                                                                                                                                                                   
