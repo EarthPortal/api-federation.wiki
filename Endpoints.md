@@ -8,3 +8,10 @@
   | Endpoint | Description |
   |----------|-------------|
   | `/search` | Federated search |
+
+## Global parameters
+
+  | Parameter | Description |
+  |-----------|-------------|
+  | `database` | list of backends to include in the federated search (e.g. earthportal,nvs), Comma-separated |
+  | `targetDbSchema` | Output format: `ontoportal`, `ols`, `skosmos`, `mod` |
