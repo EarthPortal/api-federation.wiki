@@ -14,7 +14,7 @@
    
   - Mapping fixes for the OntoPortal response format
   - Multi-language support via `?lang=`                                                                                                                                                                 
-  - Result deduplication across OntoPortal-based portals
+  - Result deduplication across OntoPortal sources
   - Add new feature : Category filter via `?categories=`                                                                                                                                                                  
   - Improved Lucene-based result ranking
   - AstroPortal added as a federated portal                                                                                                                                                             
