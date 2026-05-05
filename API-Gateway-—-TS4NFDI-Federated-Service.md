@@ -19,11 +19,4 @@
    
   | Section | Description |                                                                                                                           
   |---------|-------------|
-  | [Getting Started](Getting-Started) | Installation and first run |
-  | [Architecture](Architecture) | System design and request lifecycle |                                                                              
-  | [Endpoints](Endpoints) | Public API reference |                                                                                                   
-  | [Backends](Backends) | Supported backend types |                                                                                                  
-  | [Features](Features) | Cross-cutting capabilities |                                                                                               
-  | [Configuration](Configuration) | Runtime configuration reference |
-  | [Adding a New Backend](Adding-a-New-Backend) | Extension guide |                                                                                  
-  | [Development Guide](Development-Guide) | Build, test, contribute |
+  | [Installation](Installation) | Installation and first run |
