@@ -1,6 +1,17 @@
 This guide explains how to use the EarthPortal federated search service to find concepts across multiple semantic portals in a single request.
                                                                                                                                                                                                                                                              
+The service exposes **three search endpoints**, each with a specific purpose:                                                                                                                                                                                                                                         
+                                                                                                                                                                                                                                                                                                                          
+  | Endpoint | What it searches | Returns | Result type |                                                                                                                                                                                                                                                                 
+  |----------|------------------|---------|-------------|
+  | `/search` | Concepts/terms in the content of ontologies | List of matching concepts | `owl:Class` |                                                                                                                                                                                                                   
+  | `/search/content` | Same as `/search` — same behavior, different URL | Same as `/search` | `owl:Class` |                                                                                                                                                                                                              
+  | `/search/metadata` | Ontologies whose name (label) or IRI contains the query | List of ontologies (artefacts) | `OntologySubmission` |                                                                                                                                                                                
+                                                                                                                                                                                                                                                                                                                          
 
+  > **Quick guide**:
+  > - To find **concepts** (terms) → use `/search` or `/search/content`
+  > - To find **ontologies** (vocabularies) → use `/search/metadata`
   ## What this search service offers
 
   - Search concepts across multiple semantic portals  
