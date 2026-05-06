@@ -1,15 +1,17 @@
 The `/search` endpoint performs a federated search across one or more sources.                                                                                                                       
-  This page documents the **fork-specific changes** applied on top of the upstream behavior.
+  This page documents the **changes specific to this fork**, applied on top of the upstream behavior.
                                                                                                                                                                                                         
   ## Request      
 
   GET /search?query=water&database=earthportal,ecoportal&targetDbSchema=ontoportal                                                                                                                      
    
-  ## Search-specific parameters                                                                                                                                                                         
+  ## Search parameters                                                                                                                                                                         
                   
   | Parameter | Description |
   |-----------|-------------|
   | `query` | Search term (required) |
+  | `database ` | Portals to search |
+  | `targetDbSchema ` | Output format | 
   | `categories` | Filter results by ontology category |
   | `lang` | Language code forwarded to OntoPortal sources |                                                                                                                                            
    
@@ -17,7 +19,7 @@ The `/search` endpoint performs a federated search across one or more sources.
                   
   After parallel calls to the backends, the search pipeline runs:                                                                                                                                       
    
-  flatten (merge results) → enrich categories → deduplicate → filter by categories → re-rank → transform                                                                                                                
+  flatten (merge results) → enrich categories → deduplicate → filter by categories → rank → transform                                                                                                                
                   
   ---
 ## What this fork adds
@@ -28,7 +30,6 @@ Specific changes on top of the upstream service:
 - Result deduplication across OntoPortal sources
 - Add new feature : Category filter via ?categories=
 - Improved Lucene-based result ranking
-- AstroPortal added as a federated portal
 ---
   ## Modifications applied on this fork                                                                                                                                                                 
    
@@ -86,7 +87,7 @@ So the mapping has been corrected to ensure the federated response aligns with t
    
   GET /search?query=water&categories=BIODIV                                                                                                                                                             
                   
-  A lazy in-memory cache (`OntologyCategoryCache`) maintains a per-portal mapping `ontology_acronym → categories`, populated on first access via `/ontologies?display=acronym,hasDomain`.
+  `OntologyCategoryCache` is a simple in-memory cache that links ontology acronyms to their categories for each portal. It loads this data only the first time it’s needed by calling `/ontologies?display=acronym,hasDomain`
                                                                                                                                                                                                         
   **Scope**: OntoPortal sources only.
                                                                                                                                                                                                         
@@ -96,9 +97,7 @@ So the mapping has been corrected to ensure the federated response aligns with t
   🔗 [PR #9](https://github.com/EarthPortal/api-gateway/pull/9)
                                                                                                                                                                                                         
   Fixed a Lucene similarity config issue that caused long labels to outrank short exact matches.                                                                                                        
-                                                                                                                                                                                                        
-  The default Lucene `BM25Similarity` (`b=0.75`) is now used, so length normalization is active and short focused labels rank higher.                                                                   
-                  
+                                                                                                                                                                                                                          
   #### Scoring rules (Lucene boosts)                                                                                                                                                                    
                   
   | Rule | Boost |                                                                                                                                                                                      
@@ -109,12 +108,13 @@ So the mapping has been corrected to ensure the federated response aligns with t
   | Single term at start of label | 200 |                                                                                                                                                               
   | Single term anywhere | 150 |
   | Lowercase prefix at start | 50 |                                                                                                                                                                    
-  | Individual term match | 30 (decreasing) |
+  | Individual term match | 30 |
                                                                                                                                                                                                         
   ---
                                                                                                                                                                                                         
   ### 7. Restrict OntoPortal-style links to OntoPortal sources
-  🔗 [PR (in progress)](https://github.com/EarthPortal/api-gateway/pulls)
+  🔗 [PR](https://github.com/EarthPortal/api-gateway/pulls)
                                                                                                                                                                                                         
-  The `OntoPortalTransformer` was generating OntoPortal-style `links` (`self`, `ontology`, `children`, …) for **all** items, including non-OntoPortal ones (OLS, Skosmos, NVS), producing invalid URLs. 
+  The `OntoPortalTransformer` was generating OntoPortal-style `links` (`self`, `ontology`, `children`, …) for **all** items, including non-OntoPortal ones (OLS, Skosmos, NVS), producing invalid URLs.
+ 
   A `backend_type` check now restricts link generation to OntoPortal sources only. 
