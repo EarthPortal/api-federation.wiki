@@ -42,8 +42,8 @@ The service exposes **three search endpoints**, each with a specific purpose:
   | Name | Description |
   |------|-------------|
   | `earthportal` | Earth sciences and environment |
-  | `ecoportal` | Ecology and biodiversity |                                                                                                          
-  | `agroportal` | Agriculture, food, fisheries |
+  | `ecoportal` | Ecology |                                                                                                          
+  | `agroportal` | Agriculture, nutrition and environment |
   | `biodivportal` | Biodiversity |                                                                                                                   
   | `astroportal` | Astronomy |                                                                                                                       
   | `lovportal` | Linked Open Vocabularies |                                                                                                          
