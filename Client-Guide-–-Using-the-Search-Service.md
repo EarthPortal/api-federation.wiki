@@ -5,13 +5,13 @@ The service exposes **three search endpoints**, each with a specific purpose:
   | Endpoint | What it searches | Returns | Result type |                                                                                                                                                                                                                                                                 
   |----------|------------------|---------|-------------|
   | `/search` | Concepts/terms in the content of ontologies | List of matching concepts | `owl:Class` |                                                                                                                                                                                                                   
-  | `/search/content` | Same as `/search` — same behavior, different URL | Same as `/search` | `owl:Class` |                                                                                                                                                                                                              
-  | `/search/metadata` | Ontologies whose name (label) or IRI contains the query | List of ontologies (artefacts) | `OntologySubmission` |                                                                                                                                                                                
+  | `/search/content` | Same as `/search`, same behavior, different URL | Same as `/search` | `owl:Class` |                                                                                                                                                                                                              
+  | `/search/metadata` | Ontologies whose name contains the query | List of ontology submissions — each ontology with its detailed metadata (description, version, license, keywords, modification, etc.) | `OntologySubmission` |                                                                                                                                                                                
                                                                                                                                                                                                                                                                                                                           
 
   > **Quick guide**:
   > - To find **concepts** (terms) → use `/search` or `/search/content`
-  > - To find **ontologies** (vocabularies) → use `/search/metadata`
+  > - To find **metadata of ontologies** (vocabularies) → use `/search/metadata`
   ## What this search service offers
 
   - Search concepts across multiple semantic portals  
