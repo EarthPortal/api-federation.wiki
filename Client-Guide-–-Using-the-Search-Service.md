@@ -27,7 +27,7 @@ The service exposes **three search endpoints**, each with a specific purpose:
                   
   The simplest search:                                                                                                                                
    
-  https://services.earthportal.eu/api-gateway/search?query=water                                                                                      
+  http://earthportal.eu:8084/api-gateway/search?query=water 
                   
   This searches for **"water"** across the default portals and returns matching concepts.
                                                                                                                                                       
