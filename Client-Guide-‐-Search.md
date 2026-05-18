@@ -60,10 +60,94 @@ When searching across multiple portals, add `targetDbSchema=ontoportal` to recei
 `.../search?query=water&database=earthportal,ecoportal&targetDbSchema=ontoportal`
 
 ## 3. Searching in a specific language
+The `/search` endpoint is **multilingual**: you can ask the OntoPortal sources to return labels, synonyms and definitions in a given language.
 
-Add `lang=` followed by the language code:
+There are **three modes**, controlled by the `lang=` parameter:
+
+| Mode             | Value example      | What it does                                                                                |
+|------------------|--------------------|---------------------------------------------------------------------------------------------|
+| Single language  | `lang=fr`          | Returns each label in the requested language only                                           |
+| Multiple languages | `lang=fr,en`     | Returns labels in **all** the requested languages, exposed in a `labelByLang` map           |
+| All languages    | `lang=all`         | Returns labels in **every** language available on the source, exposed in a `labelByLang` map |
+
+> The language only takes effect on **OntoPortal sources**, and only if the ontology actually has values in the requested language.
+
+### Single-language mode
 
 `.../search?query=water&lang=fr`
+
+The chosen language is reflected in the `@language` field of the JSON-LD `@context`, and the localized values appear in `prefLabel`, `synonym` and `definition`:
+
+```json
+{
+  "collection": [
+    {
+      "prefLabel": "eau",
+      "synonym": ["H₂O"],
+      "definition": ["L'eau est une substance chimique..."],
+      "source": "earthportal"
+      "@context": { "@language": "fr", "..." },
+    }
+  ]
+}
+```
+
+### Multi-language mode (`fr,en` or `all`)
+
+`.../search?query=water&lang=fr,en`
+
+In this mode, each result exposes a **`labelByLang`** map that lists the label of the concept in every requested language:
+
+```json
+"labelByLang": {
+  "fr": "eau",
+  "en": "water",
+  "de": "Wasser"
+}
+```
+
+The top-level **`label`** field still contains a single string — chosen among the languages of `labelByLang`. The selection follows 4 rules, applied **in order**: the first rule that finds a value wins.
+
+| # | Rule                                                                        | When it applies                                                                                  |
+|---|-----------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------|
+| 1 | Pick the first requested language whose label **contains the search query** | The user is looking for "water" → if one of the requested languages has a label containing "water", use it (most relevant to the user) |
+| 2 | Pick the first requested language that has **any** label                    | No language matched the query → fall back to the user's preferred language order               |
+| 3 | Pick an untagged literal (label with no language tag)                       | None of the requested languages has a value at all                                              |
+| 4 | Pick any non-empty label, whatever its language                             | Last-resort fallback so a label is always returned if one exists                                |
+
+### Scenario: with `query=water&lang=fr,en`
+
+Take a concept with:
+
+```json
+"labelByLang": { "fr": "eau", "en": "water", "de": "Wasser" }
+```
+
+- Rule 1 — first requested language whose label contains `"water"`:
+  - `fr` → `"eau"` → does **not** contain `"water"` → skip
+  - `en` → `"water"` → **contains** `"water"` → ✅ pick `"water"`
+
+→ The result will have:
+
+```json
+{
+  "label": "water",
+  "labelByLang": { "fr": "eau", "en": "water", "de": "Wasser" }
+}
+```
+
+### Scenario: with `query=plant&lang=fr,en`
+
+Same data: `{ "fr": "eau", "en": "water", "de": "Wasser" }`
+
+- Rule 1 — no requested language has a label containing `"plant"` → skip
+- Rule 2 — first requested language with any value:
+    - `fr` → `"eau"` → ✅ pick `"eau"`
+
+→ Result has `"label": "eau"` (French first because `fr` was listed first in `lang=fr,en`).
+
+> When `lang=` is not provided or a **single** language is provided (`lang=fr`), the `labelByLang` field is **omitted** from the response.
+
 
 ## 4. Filtering by ontology category
 
