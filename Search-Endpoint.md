@@ -112,11 +112,11 @@ Scoring rules (Lucene boosts):
 | 1 | Exact full phrase at **start of label**                                       | 1000                   | Multi-term queries only (`terms.length > 1`)     | **Fork (added)**      |
 | 2 | Exact phrase **anywhere** in the label                                        | 500                    | Multi-term queries only                          | **Fork (boost set)**  |
 | 3 | Lowercase phrase **anywhere** in the label                                    | 300                    | Multi-term queries only                          | **Fork (boost set)**  |
-| 4 | First term **prefix** at start of label (case-sensitive)                      | 200                    | First term only (matches `plant`, `plants`, ...) | Upstream              |
+| 4 | First term **prefix** at start of label                       | 200                    | First term only (matches `plant`, `plants`, ...) | Upstream              |
 | 5 | First term **exact** anywhere (case-sensitive)                                | 150                    | First term only                                  | Upstream              |
-| 6 | First term **prefix** at start of label (case-insensitive)                    | 50                     | First term only                                  | Upstream              |
-| 7 | Each term **exact** anywhere (case-sensitive, degressive)                     | `max(30 − 5·i, 10)`    | Per query term `i` → 30, 25, 20, 15, 10, …       | Upstream              |
-| 8 | Each term **exact** anywhere (case-insensitive, degressive)                   | `max(20 − 5·i, 5)`     | Per query term `i` → 20, 15, 10, 5, 5, …         | Upstream              |
+| 6 | First term **prefix** at start of label                     | 50                     | First term only                                  | Upstream              |
+| 7 | Each term **exact** anywhere                      | max(30 − 5)    | Per query term        | Upstream              |
+
 
 Notes:
 - Rules 1-3 only apply to **multi-term queries** (when `terms.length > 1`).
