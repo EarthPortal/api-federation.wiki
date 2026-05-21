@@ -4,19 +4,13 @@ The service exposes **two artefact endpoints**, each with a specific purpose:
 
 | Endpoint              | What it returns                                                   | Result type         |
 |-----------------------|-------------------------------------------------------------------|---------------------|
-| `/artefacts`          | List of every ontology available on one or more portals           | `OntologySubmission`|
+| `/artefacts`          | Browse all ontologies available on the selected portals           | `OntologySubmission`|
 | `/artefacts/{id}`     | Detailed metadata of a single ontology, identified by its acronym | `OntologySubmission`|
 
 > **Quick guide:**
 > - To list **all ontologies** of one or more portals → use `/artefacts`
 > - To get **one specific ontology** by its acronym → use `/artefacts/{id}`
 
-## What this service offers
-
-- Browse the full catalogue of ontologies across portals
-- Filter the catalogue by category (e.g. BIODIV, EARTH)
-- Retrieve the **full metadata** of any ontology (title, description, version, license, keywords...)
-- Look up an ontology by acronym across all portals at once
 
 ## Available portals
 
@@ -36,8 +30,6 @@ Used as values for the `database` parameter on every endpoint:
 ---
 
 # Part 1 – Listing all ontologies (`/artefacts`)
-
-Use this when you want to **browse the full catalogue** of ontologies hosted on one or more portals, without any search term.
 
 ## Quick start
 
@@ -74,42 +66,6 @@ Returns every ontology of any portal that has the `BIODIV` category.
 | `lang`           | Language code forwarded to OntoPortal sources             | `en`, `fr`             |
 | `targetDbSchema` | Output format (use `ontoportal` for unified response)     | `ontoportal`           |
 
-## Reading the response
-
-A typical response looks like this:
-
-```json
-{
-  "totalCount": 42,
-  "collection": [
-    {
-      "acronym": "GEMET",
-      "title": "GEneral Multilingual Environmental Thesaurus",
-      "description": "GEMET was designed as an indexing, retrieval and control tool...",
-      "version": "4.2.3",
-      "license": "https://creativecommons.org/licenses/by/4.0/",
-      "keywords": ["environment", "thesaurus"],
-      "modificationDate": "2024-05-30",
-      "categories": ["ENVIRONMENT"],
-      "source": "earthportal"
-    }
-  ]
-}
-```
-
-## Important fields
-
-| Field              | Meaning                                              |
-|--------------------|------------------------------------------------------|
-| `acronym`          | Short identifier of the ontology (e.g. `GEMET`)      |
-| `title`            | Full name of the ontology                            |
-| `description`      | Description of the ontology                          |
-| `version`          | Current version                                      |
-| `license`          | License of the ontology                              |
-| `keywords`         | Keywords describing the ontology                     |
-| `modificationDate` | Last modification date                               |
-| `categories`       | Categories (domains) of the ontology                 |
-| `source`           | Portal where the ontology is hosted                  |
 
 ---
 
@@ -137,24 +93,73 @@ Use `database=ontoportal` to look up the acronym across every OntoPortal source 
 
 | Parameter        | Description                                                                  | Example         |
 |------------------|------------------------------------------------------------------------------|-----------------|
-| `id` (path)      | Acronym of the ontology (required)                                           | `GEMET`         |
+| `id`             | Acronym of the ontology (required)                                           | `GEMET`         |
 | `database`       | Portal(s) to look up the acronym in (required)                               | `earthportal`   |
 | `targetDbSchema` | Output format (use `ontoportal` for unified response)                        | `ontoportal`    |
 
 ## Reading the response
 
-A single ontology object with the same fields as in `/artefacts`:
+A typical response looks like this:
 
 ```json
 {
-  "acronym": "GEMET",
-  "title": "GEneral Multilingual Environmental Thesaurus",
-  "description": "GEMET was designed and developed as an indexing, retrieval and control tool...",
-  "version": "4.2.3",
+  "label": "Environmental Thesaurus",
+  "short_form": "ENVTHES",
+  "iri": "https://vocabs.lter-europe.net/EnvThes/",
+  "descriptions": [
+    "EnvThes compiles a set of terms in order to describe in a harmonised way data resulting from observations and measurements of ecosystem processes..."
+  ],
+  "version": "5.0.16",
+  "created": "2025-11-06T18:00:11.000+00:00",
+  "modified": "2025-06-22T00:00:00.000+00:00",
   "license": "https://creativecommons.org/licenses/by/4.0/",
-  "keywords": ["environment", "thesaurus"],
-  "modificationDate": "2024-05-30",
-  "categories": ["ENVIRONMENT"],
-  "source": "earthportal"
+  "keywords": ["Environmental science", "Ecology", "Observable properties"],
+  "subject": ["https://data.ecoportal.lifewatch.eu/categories/ENV"],
+  "language": ["http://lexvo.org/id/iso639-3/eng"],
+  "creator": ["Johannes Peterseil", "Barbara Magagna", "Ulf Grandin", "..."],
+  "publisher": ["info@ceh.ac.uk"],
+  "source_name": "ecoportal",
+  "source_url": "http://ecoportal.lifewatch.eu/ontologies/ENVTHES",
+  "found_in": [
+    {
+      "source_name": "earthportal",
+      "source_url": "http://earthportal.eu/ontologies/ENVTHES",
+      "iri": "http://vocabs.lter-europe.net/EnvThes/",
+      "categories": ["https://data.earthportal.eu/categories/ENV"]
+    },
+    {
+      "source_name": "ecoportal",
+      "source_url": "http://ecoportal.lifewatch.eu/ontologies/ENVTHES",
+      "iri": "https://vocabs.lter-europe.net/EnvThes/",
+      "categories": ["https://data.ecoportal.lifewatch.eu/categories/ENV"]
+    },
+    {
+      "source_name": "biodivportal",
+      "source_url": "http://biodivportal.gfbio.org/ontologies/ENVTHES",
+      "iri": "http://vocabs.lter-europe.net/EnvThes/",
+      "categories": [
+        "https://data.biodivportal.gfbio.org/categories/ENV",
+        "https://data.biodivportal.gfbio.org/categories/OBS"
+      ]
+    }
+  ]
 }
 ```
+
+## Important fields
+
+| Field          | Meaning                                                                 |
+|----------------|-------------------------------------------------------------------------|
+| `label`        | Full name of the ontology (`prefLabel` in OntoPortal format)            |
+| `short_form`   | Acronym of the ontology (e.g. `ENVTHES`)                                |
+| `iri`          | Identifier (URI) of the ontology (`@id` in OntoPortal format)           |
+| `descriptions` | Description of the ontology (`definition` in OntoPortal format)         |
+| `version`      | Current version                                                         |
+| `license`      | License of the ontology                                                 |
+| `keywords`     | Keywords describing the ontology                                        |
+| `modified`     | Last modification date                                                  |
+| `source_name`  | Portal where the ontology is hosted (e.g. `ecoportal`)                  |
+| `source_url`   | URL of the ontology on that portal's website                            |
+| `subject`      | Category URIs from the source (`categories` in OntoPortal format)       |
+| `found_in`     | If the ontology is hosted on multiple OntoPortal sources, list of each  |
+| `backend_type` | Type of source (`ontoportal`, `nvs`, `ols`, etc.)                       |
