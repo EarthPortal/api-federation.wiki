@@ -2,14 +2,14 @@ This guide explains how to use the EarthPortal federated service to **browse and
 
 The service exposes **two artefact endpoints**, each with a specific purpose:
 
-| Endpoint              | What it returns                                                   | Result type         |
-|-----------------------|-------------------------------------------------------------------|---------------------|
-| `/artefacts`          | Browse all ontologies available on the selected portals           | `OntologySubmission`|
-| `/artefacts/{id}`     | Detailed metadata of a single ontology, identified by its acronym | `OntologySubmission`|
+| Endpoint              | What it returns                                                   |   
+|-----------------------|-------------------------------------------------------------------|
+| `/artefacts`          | Browse all artefacts available on the selected portals           | 
+| `/artefacts/{id}`     | Detailed metadata of a single artefact, identified by its acronym | 
 
 > **Quick guide:**
-> - To list **all ontologies** of one or more portals → use `/artefacts`
-> - To get **one specific ontology** by its acronym → use `/artefacts/{id}`
+> - To list **all artefacts** of one or more portals → use `/artefacts`
+> - To get **one specific artefact** by its acronym → use `/artefacts/{id}`
 
 
 ## Available portals
@@ -29,19 +29,19 @@ Used as values for the `database` parameter on every endpoint:
 
 ---
 
-# Part 1 – Listing all ontologies (`/artefacts`)
+# Part 1 – Listing all artefacts (`/artefacts`)
 
 ## Quick start
 
-`http://earthportal.eu:8084/api-gateway/artefacts?database=earthportal`
+`http://earthportal.eu:8084/api-gateway/artefacts?database=earthportal,nerc`
 
-Returns the complete list of ontologies hosted on EarthPortal.
+Returns the complete list of artefacts hosted on EarthPortal and NERC.
 
 ## 1. Choosing portals
 
 `.../artefacts?database=earthportal,agroportal`
 
-Use `database=ontoportal` to list every ontology across all OntoPortal sources.
+Use `database=ontoportal` to list every artefacts across all OntoPortal sources.
 
 ## 2. Filtering by ontology category
 
@@ -69,9 +69,9 @@ Returns every ontology of any portal that has the `BIODIV` category.
 
 ---
 
-# Part 2 – Getting a single ontology (`/artefacts/{id}`)
+# Part 2 – Getting a single artefact (`/artefacts/{id}`)
 
-Use this when you already know the **acronym** of an ontology and you want to retrieve its full metadata.
+Use this when you already know the **acronym** of an artefact and you want to retrieve its full metadata.
 
 ## Quick start
 
@@ -93,7 +93,7 @@ Use `database=ontoportal` to look up the acronym across every OntoPortal source 
 
 | Parameter        | Description                                                                  | Example         |
 |------------------|------------------------------------------------------------------------------|-----------------|
-| `id`             | Acronym of the ontology (required)                                           | `GEMET`         |
+| `id`             | Acronym of the artefacts (required)                                           | `GEMET`         |
 | `database`       | Portal(s) to look up the acronym in (required)                               | `earthportal`   |
 | `targetDbSchema` | Output format (use `ontoportal` for unified response)                        | `ontoportal`    |
 
@@ -150,16 +150,16 @@ A typical response looks like this:
 
 | Field          | Meaning                                                                 |
 |----------------|-------------------------------------------------------------------------|
-| `label`        | Full name of the ontology (`prefLabel` in OntoPortal format)            |
-| `short_form`   | Acronym of the ontology (e.g. `ENVTHES`)                                |
-| `iri`          | Identifier (URI) of the ontology (`@id` in OntoPortal format)           |
-| `descriptions` | Description of the ontology (`definition` in OntoPortal format)         |
+| `label`        | Full name of the artefact (`prefLabel` in OntoPortal format)            |
+| `short_form`   | Acronym of the artefact (e.g. `ENVTHES`)                                |
+| `iri`          | Identifier (URI) of the artefact (`@id` in OntoPortal format)           |
+| `descriptions` | Description of the artefact (`definition` in OntoPortal format)         |
 | `version`      | Current version                                                         |
-| `license`      | License of the ontology                                                 |
-| `keywords`     | Keywords describing the ontology                                        |
+| `license`      | License of the artefact                                                 |
+| `keywords`     | Keywords describing the artefact                                        |
 | `modified`     | Last modification date                                                  |
-| `source_name`  | Portal where the ontology is hosted (e.g. `ecoportal`)                  |
-| `source_url`   | URL of the ontology on that portal's website                            |
+| `source_name`  | Portal where the artefact is hosted (e.g. `ecoportal`)                  |
+| `source_url`   | URL of the artefact on that portal's website                            |
 | `subject`      | Category URIs from the source (`categories` in OntoPortal format)       |
-| `found_in`     | If the ontology is hosted on multiple OntoPortal sources, list of each  |
+| `found_in`     | If the artefact is hosted on multiple OntoPortal sources, list of each  |
 | `backend_type` | Type of source (`ontoportal`, `nvs`, `ols`, etc.)                       |
