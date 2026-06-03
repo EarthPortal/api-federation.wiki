@@ -1,16 +1,16 @@
 This page documents the two artefact endpoints exposed by the gateway:
 
-- **`/artefacts`** — list all ontologies hosted on selected portals
-- **`/artefacts/{id}`** — get a single ontology by its acronym
+- **`/artefacts`** — list all artefacts hosted on selected portals
+- **`/artefacts/{id}`** — get a single artefact by its acronym
 
 Both endpoints share the same fork additions (deduplication, `pullLocation` support). The differences are noted in their dedicated sections.
 
 ## Request
 
-### List all ontologies
-`GET /artefacts?database=earthportal,agroportal&targetDbSchema=ontoportal`
+### List all artefacts
+`GET /artefacts?database=earthportal,nerc&targetDbSchema=ontoportal`
 
-### Get one ontology
+### Get one artefact
 `GET /artefacts/{id}?database=ontoportal&targetDbSchema=ontoportal`
 
 ## Parameters
@@ -18,11 +18,11 @@ Both endpoints share the same fork additions (deduplication, `pullLocation` supp
 | Parameter        | Description                                                  | Endpoint              |
 |------------------|--------------------------------------------------------------|-----------------------|
 | `database`       | Portals to query (required)                                  | both                  |
-| `id`       | Acronym of the ontology (required)                           | `/artefacts/{id}`     |
+| `id`       | Acronym of the artefact (required)                           | `/artefacts/{id}`     |
 | `categories`     | Filter results by ontology category                          | `/artefacts`          |
 | `targetDbSchema` | Output format (`ontoportal`, `ols`, `skosmos`, `mod`)        | both                  |
 
-> Note: `lang=` is **not exposed** in the Swagger of `/artefacts` (hidden by configuration) and is not supported on `/artefacts/{id}`. Ontology metadata is returned in the source's default language.
+> Note: `lang=` is **not exposed** in the Swagger of `/artefacts` (hidden by configuration) and is not supported on `/artefacts/{id}`. artefact metadata is returned in the source's default language.
 
 ## Pipeline
 
