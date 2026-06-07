@@ -24,6 +24,8 @@ Used as values for the `database` parameter on every endpoint:
 | `biodivportal`      | Biodiversity                             |
 | `ontoportal-astro`  | Astronomy                                |
 | `lovportal`         | Linked Open Vocabularies                 |
+| `nerc`              | Marine and oceanographic vocabularies    |
+
 
 > Use `database=ontoportal` to query **all** OntoPortal sources at once.
 
