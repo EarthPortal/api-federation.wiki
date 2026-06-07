@@ -1,15 +1,15 @@
-This guide explains how to use the EarthPortal federated search service to find **concepts and ontologies** across multiple semantic portals in a single request.
+This guide explains how to use the EarthPortal federated search service to find **concepts and artefacts** across multiple semantic portals in a single request.
 
 The service exposes **two search endpoints**, each with a specific purpose:
 
-| Endpoint              | What it searches                                                                  | Returns                                              | Result type         |
-|-----------------------|-----------------------------------------------------------------------------------|------------------------------------------------------|---------------------|
-| `/search`             | Concepts/terms in the content of ontologies                                       | List of matching concepts                            | `owl:Class`         |
-| `/search/metadata`    | Ontologies whose **name** or **identifier** contains the query                                       | List of ontology submissions with full metadata      | `OntologySubmission`|
+| Endpoint              | What it searches                                                                  | Returns                                              | 
+|-----------------------|-----------------------------------------------------------------------------------|------------------------------------------------------|
+| `/search`             | Concepts/terms in the content of artefacts                                       | List of matching concepts                            | 
+| `/search/metadata`    | Artefacts whose **name** or **identifier** contains the query                                       | List of artefacts with full metadata      |
 
 > **Quick guide:**
 > - To find **concepts** (terms) → use `/search`
-> - To find **metadata of ontologies** by its name → use `/search/metadata`
+> - To find **metadata of artefacts** by its name → use `/search/metadata`
 
 ## What this search service offers
 
@@ -18,7 +18,7 @@ The service exposes **two search endpoints**, each with a specific purpose:
 - Filter results by category (e.g. BIODIV, EARTH)
 - Search in different languages
 - Rank results by relevance using Lucene scoring — exact matches come first, then partial matches
-- Search **ontologies by name** with their full metadata (`/search/metadata`)
+- Search **artefacts by name** with their full metadata (`/search/metadata`)
 
 ## Available portals
 
@@ -211,12 +211,12 @@ If the concept is found in **only one** portal, the `found_in` field is omitted 
 
 ---
 
-# Part 2 – Searching for Ontologies (`/search/metadata`)
- Use this when you want to find an ontology and get its full metadata (description, version, license, keywords...).
+# Part 2 – Searching for Artefacts (`/search/metadata`)
+ Use this when you want to find an artefact and get its full metadata (description, version, license, keywords...).
 
  The search matches your query against two fields only of the response:
- - **label** — the name of the ontology (e.g., "Environmental Thesaurus")
- - **iri** — the unique identifier of the ontology, a link that usually contains the ontology's acronym
+ - **label** — the name of the artefact (e.g., "Environmental Thesaurus")
+ - **iri** — the unique identifier of the artefact, a link that usually contains the artefact's acronym
 
  It returns a match if your query word appears in either of them. Description, keywords and other fields are not searched.
 
@@ -224,7 +224,7 @@ If the concept is found in **only one** portal, the `found_in` field is omitted 
 
 `.../search/metadata?query=plant&database=ontoportal`
 
-This returns every ontology whose `label` or `iri` contains "plant" across all OntoPortal sources.
+This returns every artefact whose `label` or `iri` contains "plant" across all OntoPortal sources.
 
 ## 1. Choosing portals
 
@@ -358,16 +358,15 @@ A typical response looks like this:
 
 | Field          | Meaning                                                                 |
 |----------------|-------------------------------------------------------------------------|
-| `label`        | Full name of the ontology (`prefLabel` in OntoPortal format)            |
-| `short_form`   | Acronym of the ontology (e.g. `AGROVOC`)                                |
-| `iri`          | Identifier (URI) of the ontology (`@id` in OntoPortal format)           |
-| `descriptions` | Description of the ontology (`definition` in OntoPortal format)         |
+| `label`        | Full name of the artefact (`prefLabel` in OntoPortal format)            |
+| `short_form`   | Acronym of the artefact (e.g. `AGROVOC`)                                |
+| `iri`          | Identifier (URI) of the artefact (`@id` in OntoPortal format)           |
+| `descriptions` | Description of the artefact (`definition` in OntoPortal format)         |
 | `version`      | Current version                                                         |
-| `license`      | License of the ontology                                                 |
-| `keywords`     | Keywords describing the ontology                                        |
+| `keywords`     | Keywords describing the artefact                                        |
 | `modified`     | Last modification date                                                  |
-| `source_name`  | Portal where the ontology is hosted (e.g. `agroportal`)                 |
-| `source_url`   | URL of the ontology on that portal's website                            |
+| `source_name`  | Portal where the artefact is hosted (e.g. `agroportal`)                 |
+| `source_url`   | URL of the artefact on that portal's website                            |
 | `subject`      | Category URIs from the source (`categories` in OntoPortal format)       |
 | `score`        | Relevance score (between 0 and 1, 1 = best match)                       |
 | `found_in`     | If the ontology is hosted on multiple OntoPortal sources, list of each  |
