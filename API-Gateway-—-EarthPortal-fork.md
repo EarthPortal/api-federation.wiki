@@ -8,10 +8,10 @@
   For installation, deployment, CI/CD, and the general architecture, see the [upstream README](https://github.com/ts4nfdi/api-gateway).                                                                 
 
 ##  Service URL
-http://earthportal.eu:8084/api-gateway/search?query=temperature&database=earthportal,agroportal&targetDbSchema=ontoportal   
+http://federation.earthportal.eu/search?query=temperature&database=earthportal,agroportal&targetDbSchema=ontoportal   
 
 ## Repository
- [EarthPortal/api-gateway](https://github.com/EarthPortal/api-gateway) (fork of [ts4nfdi/api-gateway](https://github.com/ts4nfdi/api-gateway))                                         
+ [EarthPortal/api-federation](https://github.com/EarthPortal/api-federation) (fork of [ts4nfdi/api-gateway](https://github.com/ts4nfdi/api-gateway))                                         
 
 
 ## Features                                                                                                                                                                                
