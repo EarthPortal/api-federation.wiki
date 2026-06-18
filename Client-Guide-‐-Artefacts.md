@@ -35,7 +35,7 @@ Used as values for the `database` parameter on every endpoint:
 
 ## Quick start
 
-`http://earthportal.eu:8084/api-gateway/artefacts?database=earthportal,nerc`
+`http://federation.earthportal.eu/artefacts?database=earthportal,nerc`
 
 Returns the complete list of artefacts hosted on EarthPortal and NERC.
 
@@ -77,7 +77,7 @@ Use this when you already know the **acronym** of an artefact and you want to re
 
 ## Quick start
 
-`http://earthportal.eu:8084/api-gateway/artefacts/GEMET?database=earthportal`
+`http://federation.earthportal.eu/artefacts/GEMET?database=earthportal`
 
 Returns the detailed metadata of the `GEMET` ontology hosted on EarthPortal.
 
