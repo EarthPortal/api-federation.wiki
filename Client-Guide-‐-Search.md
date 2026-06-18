@@ -44,7 +44,7 @@ Used as values for the `database` parameter on every endpoint:
 
 The simplest search:
 
-`http://earthportal.eu:8084/api-gateway/search?query=water`
+`http://federation.earthportal.eu/search?query=water`
 
 This searches for **"water"** across the default portals and returns matching concepts.
 
